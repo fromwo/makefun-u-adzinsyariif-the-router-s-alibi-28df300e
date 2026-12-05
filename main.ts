@@ -85,6 +85,13 @@ if (entry.includes("\n") || entry.includes("\r") || entry.trim().length === 0) {
   process.exit(1);
 }
 
+// No-links guard: the brief says "No code, no links, just the line" —
+// a URL or code fragment in the entry would break the one-line premise.
+if (/https?:\/\/|www\.|`/.test(entry)) {
+  console.error("entry must not contain a link or code fragment");
+  process.exit(1);
+}
+
 mkdirSync(outputDir, { recursive: true });
 writeFileSync(join(outputDir, "entry.txt"), entry, "utf8");
 console.log(`wrote ${entry.length} chars to ${join(outputDir, "entry.txt")}`);
